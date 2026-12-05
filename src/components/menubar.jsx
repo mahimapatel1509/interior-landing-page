@@ -1,16 +1,27 @@
 
 import React from 'react'
+import { NavLink } from "react-router-dom";
 import { MdLightMode } from 'react-icons/md'
 
 export default function Menubar({className}) {
   return (
     <>
       <div className={`menubar flex sm:hidden ps-8  bg-white flex-col w-full p-5 gap-4 ${className}`}>
-         <a className='hover:underline ' href="">Home</a>
-         <a className='hover:underline ' href="">Gallery</a>
-            <a className='hover:underline' href="">Shop</a>
-            <a className='hover:underline' href="">Blog</a>
-            <a className='pt-1.5' href=""><MdLightMode className=' '/></a>
+         <NavLink className='hover:underline ' to="/">
+            Home
+         </NavLink>
+         <NavLink className='hover:underline ' to="/gallery">
+            Gallery
+         </NavLink>
+            <NavLink className='hover:underline' to="/shop">
+               Shop
+            </NavLink>
+            <NavLink className='hover:underline' to="/blog">
+               Blog
+            </NavLink>
+            <NavLink className='pt-1.5' to="/theme">
+               <MdLightMode className=' '/>
+            </NavLink>
       </div>
     </>
   )

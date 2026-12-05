@@ -3,10 +3,7 @@ import { CiMenuBurger } from "react-icons/ci";
 import { MdLightMode, MdDarkMode } from "react-icons/md";
 import { NavLink, useNavigate } from "react-router-dom";
 import { ThemeContext } from "../context/themeContext";
-import { FaHeart } from "react-icons/fa";
-import { WishlistContext } from "../context/WishlistContext";
-import { FaShoppingCart } from "react-icons/fa";
-import { FaUser } from "react-icons/fa";
+import {FaHeart,FaShoppingCart,FaUser} from "react-icons/fa";
 
 export default function Navbar({ toggleMenu }) {
   const { theme, setTheme } = useContext(ThemeContext);
