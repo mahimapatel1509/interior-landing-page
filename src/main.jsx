@@ -8,7 +8,6 @@ import CartProvider from "./context/CartContext.jsx";
 import ScrollToTop from "./components/ScrollToTop.jsx";
 import Authentication from "./context/Authentication.jsx";
 
-
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
   
@@ -22,6 +21,5 @@ createRoot(document.getElementById("root")).render(
       </ThemeContext>
     </CartProvider>
 </Authentication>
-
-  </BrowserRouter>,
+  </BrowserRouter>
 );

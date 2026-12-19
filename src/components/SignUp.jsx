@@ -21,45 +21,37 @@ export default function SignUp() {
   const password = watch("password");
 
   // SIGNUP FUNCTION
-
-  const userSignup = useCallback(
+  const userSignUp = useCallback(
     async (data) => {
       try {
-        // Don't send confirmPassword to API
         const userData = {
           firstName: data.firstName,
           lastName: data.lastName,
           email: data.email,
+          phone: data.phone,
           username: data.username,
           password: data.password,
-          phone: data.phone,
         };
 
-        const res = await axiosClient.post(
-          ApiUrls.ADD_USER,
-          userData
-        );
-
+        const res = await axiosClient.post(ApiUrls.ADD_USER, userData);
         console.log("Signup response:", res.data);
 
-        if (res.data) {
-          toast.success("Account created successfully!");
-
+        if (res.data?.id) {
+          toast.success("Account created successfully");
           reset();
-
-          // Go to login after successful signup
           navigate("/login");
+        } else {
+          toast.error("Unable to create account. Please try again.");
         }
       } catch (error) {
         console.log(error);
 
         toast.error(
-          error.response?.data?.message ||
-            "Signup failed. Please try again."
+          error.response?.data?.message || "Signup failed. Please try again.",
         );
       }
     },
-    [navigate, reset]
+    [navigate, reset],
   );
 
   return (
@@ -78,14 +70,10 @@ export default function SignUp() {
         transition-colors
         duration-300
         mt-10
-        ${
-          theme === "dark"
-            ? "bg-gray-950"
-            : "bg-gray-100"
-        }
+        ${theme === "dark" ? "bg-gray-950" : "bg-gray-100"}
       `}
     >
-      {/* ================= MAIN CARD ================= */}
+      {/*  MAIN CARD */}
 
       <div
         className="
@@ -99,7 +87,7 @@ export default function SignUp() {
           shadow-2xl
         "
       >
-        {/* ================= LEFT SIDE ================= */}
+        {/*  LEFT SIDE */}
 
         <div
           className="
@@ -134,7 +122,7 @@ export default function SignUp() {
           </div>
         </div>
 
-        {/* ================= RIGHT SIDE ================= */}
+        {/* RIGHT SIDE  */}
 
         <div
           className={`
@@ -147,16 +135,11 @@ export default function SignUp() {
             lg:px-8
             transition-colors
             duration-300
-            ${
-              theme === "dark"
-                ? "bg-gray-900"
-                : "bg-white"
-            }
+            ${theme === "dark" ? "bg-gray-900" : "bg-white"}
           `}
         >
           <div className="w-full max-w-md">
-
-            {/* ================= HEADING ================= */}
+            {/* HEADING  */}
 
             <div className="mb-4 text-center">
               <h2
@@ -164,11 +147,7 @@ export default function SignUp() {
                   text-2xl
                   font-bold
                   sm:text-3xl
-                  ${
-                    theme === "dark"
-                      ? "text-white"
-                      : "text-gray-900"
-                  }
+                  ${theme === "dark" ? "text-white" : "text-gray-900"}
                 `}
               >
                 Sign Up
@@ -178,33 +157,23 @@ export default function SignUp() {
                 className={`
                   mt-1
                   text-sm
-                  ${
-                    theme === "dark"
-                      ? "text-gray-400"
-                      : "text-gray-500"
-                  }
+                  ${theme === "dark" ? "text-gray-400" : "text-gray-500"}
                 `}
               >
                 Create your account to continue.
               </p>
             </div>
 
-            {/* ================= FORM ================= */}
+            {/*  FORM  */}
 
-            <form
-              onSubmit={handleSubmit(userSignup)}
-              className="space-y-2.5"
-            >
+            <form onSubmit={handleSubmit(userSignUp)} className="space-y-2.5">
               {/* FIRST + LAST NAME */}
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-
                 {/* First Name */}
 
                 <div>
-                  <label className={labelClass(theme)}>
-                    First Name
-                  </label>
+                  <label className={labelClass(theme)}>First Name</label>
 
                   <input
                     type="text"
@@ -215,17 +184,13 @@ export default function SignUp() {
                     className={inputClass(theme)}
                   />
 
-                  <ErrorMessage>
-                    {errors.firstName?.message}
-                  </ErrorMessage>
+                  <ErrorMessage>{errors.firstName?.message}</ErrorMessage>
                 </div>
 
                 {/* Last Name */}
 
                 <div>
-                  <label className={labelClass(theme)}>
-                    Last Name
-                  </label>
+                  <label className={labelClass(theme)}>Last Name</label>
 
                   <input
                     type="text"
@@ -236,18 +201,14 @@ export default function SignUp() {
                     className={inputClass(theme)}
                   />
 
-                  <ErrorMessage>
-                    {errors.lastName?.message}
-                  </ErrorMessage>
+                  <ErrorMessage>{errors.lastName?.message}</ErrorMessage>
                 </div>
               </div>
 
               {/* USERNAME */}
 
               <div>
-                <label className={labelClass(theme)}>
-                  Username
-                </label>
+                <label className={labelClass(theme)}>Username</label>
 
                 <input
                   type="text"
@@ -257,24 +218,19 @@ export default function SignUp() {
 
                     minLength: {
                       value: 3,
-                      message:
-                        "Username must be at least 3 characters",
+                      message: "Username must be at least 3 characters",
                     },
                   })}
                   className={inputClass(theme)}
                 />
 
-                <ErrorMessage>
-                  {errors.username?.message}
-                </ErrorMessage>
+                <ErrorMessage>{errors.username?.message}</ErrorMessage>
               </div>
 
               {/* EMAIL */}
 
               <div>
-                <label className={labelClass(theme)}>
-                  Email
-                </label>
+                <label className={labelClass(theme)}>Email</label>
 
                 <input
                   type="email"
@@ -290,45 +246,35 @@ export default function SignUp() {
                   className={inputClass(theme)}
                 />
 
-                <ErrorMessage>
-                  {errors.email?.message}
-                </ErrorMessage>
+                <ErrorMessage>{errors.email?.message}</ErrorMessage>
               </div>
 
               {/* MOBILE */}
 
               <div>
-                <label className={labelClass(theme)}>
-                  Mobile
-                </label>
+                <label className={labelClass(theme)}>Mobile</label>
 
                 <input
                   type="tel"
                   placeholder="Enter mobile number"
                   {...register("phone", {
-                    required:
-                      "Mobile number is required",
+                    required: "Mobile number is required",
 
                     pattern: {
                       value: /^[0-9]{10}$/,
-                      message:
-                        "Enter a valid 10 digit number",
+                      message: "Enter a valid 10 digit number",
                     },
                   })}
                   className={inputClass(theme)}
                 />
 
-                <ErrorMessage>
-                  {errors.phone?.message}
-                </ErrorMessage>
+                <ErrorMessage>{errors.phone?.message}</ErrorMessage>
               </div>
 
               {/* PASSWORD */}
 
               <div>
-                <label className={labelClass(theme)}>
-                  Password
-                </label>
+                <label className={labelClass(theme)}>Password</label>
 
                 <input
                   type="password"
@@ -338,42 +284,33 @@ export default function SignUp() {
 
                     minLength: {
                       value: 6,
-                      message:
-                        "Password must be at least 6 characters",
+                      message: "Password must be at least 6 characters",
                     },
                   })}
                   className={inputClass(theme)}
                 />
 
-                <ErrorMessage>
-                  {errors.password?.message}
-                </ErrorMessage>
+                <ErrorMessage>{errors.password?.message}</ErrorMessage>
               </div>
 
               {/* CONFIRM PASSWORD */}
 
               <div>
-                <label className={labelClass(theme)}>
-                  Confirm Password
-                </label>
+                <label className={labelClass(theme)}>Confirm Password</label>
 
                 <input
                   type="password"
                   placeholder="Confirm password"
                   {...register("confirmPassword", {
-                    required:
-                      "Please confirm your password",
+                    required: "Please confirm your password",
 
                     validate: (value) =>
-                      value === password ||
-                      "Passwords do not match",
+                      value === password || "Passwords do not match",
                   })}
                   className={inputClass(theme)}
                 />
 
-                <ErrorMessage>
-                  {errors.confirmPassword?.message}
-                </ErrorMessage>
+                <ErrorMessage>{errors.confirmPassword?.message}</ErrorMessage>
               </div>
 
               {/* TERMS */}
@@ -385,18 +322,13 @@ export default function SignUp() {
                     items-center
                     gap-2
                     text-sm
-                    ${
-                      theme === "dark"
-                        ? "text-gray-400"
-                        : "text-gray-600"
-                    }
+                    ${theme === "dark" ? "text-gray-400" : "text-gray-600"}
                   `}
                 >
                   <input
                     type="checkbox"
                     {...register("terms", {
-                      required:
-                        "You must accept the terms",
+                      required: "You must accept the terms",
                     })}
                     className="accent-blue-600"
                   />
@@ -415,9 +347,7 @@ export default function SignUp() {
                   </span>
                 </label>
 
-                <ErrorMessage>
-                  {errors.terms?.message}
-                </ErrorMessage>
+                <ErrorMessage>{errors.terms?.message}</ErrorMessage>
               </div>
 
               {/* SIGNUP BUTTON */}
@@ -440,22 +370,17 @@ export default function SignUp() {
               </button>
             </form>
 
-            {/* ================= LOGIN ================= */}
+            {/* LOGIN  */}
 
             <p
               className={`
                 mt-3
                 text-center
                 text-sm
-                ${
-                  theme === "dark"
-                    ? "text-gray-400"
-                    : "text-gray-600"
-                }
+                ${theme === "dark" ? "text-gray-400" : "text-gray-600"}
               `}
             >
               Already have an account?{" "}
-
               <Link
                 to="/login"
                 className="
@@ -474,10 +399,9 @@ export default function SignUp() {
   );
 }
 
-
-/* =====================================================
+/* 
    REUSABLE LABEL CLASS
-===================================================== */
+ */
 
 function labelClass(theme) {
   return `
@@ -485,18 +409,13 @@ function labelClass(theme) {
     block
     text-sm
     font-medium
-    ${
-      theme === "dark"
-        ? "text-gray-200"
-        : "text-gray-700"
-    }
+    ${theme === "dark" ? "text-gray-200" : "text-gray-700"}
   `;
 }
 
-
-/* =====================================================
+/* 
    REUSABLE INPUT CLASS
-===================================================== */
+ */
 
 function inputClass(theme) {
   return `
@@ -519,15 +438,6 @@ function inputClass(theme) {
   `;
 }
 
-
-/* =====================================================
-   ERROR MESSAGE
-===================================================== */
-
 function ErrorMessage({ children }) {
-  return (
-    <p className="mt-0.5 text-xs font-medium text-red-500">
-      {children}
-    </p>
-  );
+  return <p className="mt-0.5 text-xs font-medium text-red-500">{children}</p>;
 }

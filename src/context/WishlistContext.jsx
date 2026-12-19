@@ -1,9 +1,30 @@
-import React, { Children, createContext, useState } from "react";
+import React, { Children, createContext, useEffect, useState } from "react";
 
 export const WishlistContext = createContext();
 
 export default function WishlistProvider({ children }) {
-  const [wishList, setWishList] = useState([]);
+
+
+ // 1. Load wishlist from localStorage
+   const [wishList, setWishList] = useState(()=>{
+    try {
+      const savedWishlist =  localStorage.getItem("wishlist")
+      return savedWishlist ? JSON.parse(savedWishlist) : []
+    } catch (error) {
+      console.error("Error loading wishlist:", error);
+      return [];
+    }
+   });
+
+     // 2. Save wishlist whenever it changes
+
+     useEffect(()=>{
+      localStorage.setItem("wishlist",JSON.stringify(wishList))
+     },[wishList])
+
+       // 3. Add or remove wishlist product
+
+       
 
   const addWishList = (product) => {
     setWishList((prev) => {

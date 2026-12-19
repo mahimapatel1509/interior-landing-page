@@ -8,62 +8,47 @@ import { toast } from "react-toastify";
 import { LoginStatus } from "../context/Authentication";
 
 export default function Login() {
- const { setIsAuthenticated,isAuthenticated } = useContext(LoginStatus);
-const { theme } = useContext(ThemeContext);
+  const { theme } = useContext(ThemeContext);
 
-const location = useLocation();
-const navigate = useNavigate();
+  const { login } = useContext(LoginStatus);
 
-const {
-  register,
-  reset,
-  handleSubmit,
-  formState: { errors },
-} = useForm();
+  const location = useLocation();
+  const navigate = useNavigate();
 
-const userLogin = useCallback(
-  async (data) => {
-    try {
-      const res = await axiosClient.post(
-        ApiUrls.LOGIN,
-        data
-      );
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
 
-      if (res.data) {
-        // Save authentication information
-        localStorage.setItem(
-          "accessToken",
-          res.data.accessToken
+  const userLogin = useCallback(
+    async (data) => {
+      try {
+        const res = await axiosClient.post(ApiUrls.LOGIN, data);
+
+        if (res.data?.accessToken) {
+          const { accessToken, refreshToken, ...userData } = res.data;
+
+          // Update authentication through Context
+          login(accessToken, userData, refreshToken);
+
+          toast.success("Login successful!");
+
+          // Navigate to the original page
+          navigate(location.state?.from || "/shop", {
+            replace: true,
+          });
+        }
+      } catch (error) {
+        console.log(error);
+
+        toast.error(
+          error.response?.data?.message || "Invalid username or password",
         );
-
-        localStorage.setItem(
-          "refreshToken",
-          res.data.refreshToken
-        );
-
-        localStorage.setItem("isAuthenticated", "true");
-
-        // Update authentication state
-        setIsAuthenticated(true);
-
-        toast.success("Login successful!");
-
-        // Go back to the page user originally came from
-        navigate(location.state?.from || "/shop", {
-          replace: true,
-        });
       }
-    } catch (error) {
-      console.log(error);
-
-      toast.error(
-        error.response?.data?.message ||
-          "Invalid username or password"
-      );
-    }
-  },
-  [setIsAuthenticated, navigate, location]
-);
+    },
+    [login, navigate, location.state?.from],
+  );
 
   return (
     <section

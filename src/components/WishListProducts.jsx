@@ -14,15 +14,20 @@ export default function WishlistProducts() {
   const navigate = useNavigate()
 
   const {addToCart,cart} = useContext(CartContext)
-console.log(cart)
+
   // for cart
   const handleCart = (e,product) => {
     e.preventDefault();
     e.stopPropagation();
-    if (!isAuthenticated) {
-      navigate("/login");
-      return;
+   if (!isAuthenticated) {
+  navigate("/signup", {
+    state: {
+      from: window.location.pathname
     }
+  });
+
+  return;
+}
     toast.success("product added to cart", {
       position: "top-left",
       autoClose: 5000,
@@ -50,7 +55,7 @@ console.log(cart)
             </h1>
 
             <p className="mt-1 text-sm text-gray-500">
-              {wishList.length}{" "}
+              {wishList.length}
               {wishList.length === 1 ? "item" : "items"} saved
             </p>
           </div>
@@ -60,7 +65,7 @@ console.log(cart)
 
         {/* Empty Wishlist */}
         {wishList.length === 0 ? (
-          <div className="flex min-h-[400px] flex-col items-center justify-center rounded-xl bg-white px-6 text-center shadow-sm">
+          <div className="flex min-h-100px flex-col items-center justify-center rounded-xl bg-white px-6 text-center shadow-sm">
             <FaHeart className="mb-4 text-5xl text-gray-300" />
 
             <h2 className="text-xl font-semibold text-gray-800">
@@ -147,7 +152,7 @@ console.log(cart)
                       View Product
                     </Link>
 
-                     {cart.includes(product) ? (
+                     {cart.some((item)=>item.id === product.id) ? (
             <button
               onClick={(e) => {
                 e.preventDefault();

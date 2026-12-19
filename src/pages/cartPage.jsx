@@ -18,6 +18,7 @@ const increaseQty = (id) => {
         }
       : item
   );
+  console.log(CartContext)
 
   setCart(updatedCart);
 };
@@ -66,10 +67,10 @@ console.log(totalPrice)
 
       <div className="grid   gap-10 lg:grid-cols-3 ">
         {/* Cart Items */}
-        <div className="scrollbar-hide space-y-6 lg:col-span-2 max-h-[600px] overflow-y-auto pr-3">
-          {cart.map((item,index) => (
+        <div className="scrollbar-hide space-y-6 lg:col-span-2 max-h-150 overflow-y-auto pr-3">
+          {cart.map((item) => (
             <div
-              key={index}
+              key={item.id}
               className="flex flex-col gap-5 rounded-lg border p-5 shadow-sm sm:flex-row"
             >
               <img
@@ -84,8 +85,10 @@ console.log(totalPrice)
                     {item.name}
                   </h2>
 
-                  <p className="mt-2 text-lg font-medium">
-                    ₹{item.price * (item.quantity || 1).toLocaleString("en-IN")}
+                  <p>{item.category}</p>
+
+                  <p className="mt-2 text-lg font-medium"><del className="p-2">{item.oldPrice}</del>
+                    ₹{(item.price * (item.quantity || 1)).toLocaleString("en-IN")}
                   </p>
                 </div>
 

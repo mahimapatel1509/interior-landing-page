@@ -26,7 +26,7 @@ export default function BlogCategory() {
   };
 
   return (
-    <section className={`min-h-screen w-full px-4 py-16 sm:px-6 lg:px-8 ${themeClasses}`}>
+    <section className={`min-h-screen w-full px-4 py-16 sm:px-6 lg:px-8 ${themeClasses}`} id="blog-articles">
       <div className="mx-auto max-w-7xl">
 
         {/* Heading */}

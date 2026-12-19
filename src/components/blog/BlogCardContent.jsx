@@ -51,13 +51,13 @@ export default function BlogCardContent() {
               {activeArticle.description}
             </p>
 
-            <p className="mt-5 text-sm ">
+            <p className="mt-5 mb-4 text-sm ">
               {activeArticle.readTime}
             </p>
 
-            <button className="mt-8 border border-black px-6 py-3 text-sm uppercase tracking-widest transition duration-300 hover:bg-black hover:text-white">
+            <a  href="#blog-articles"  className="mt-8 border border-black px-6 py-3 text-sm uppercase tracking-widest transition duration-300 hover:bg-black hover:text-white">
               Read Article
-            </button>
+            </a>
           </div>
         </div>
 

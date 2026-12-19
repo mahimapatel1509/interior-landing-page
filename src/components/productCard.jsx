@@ -18,14 +18,14 @@ const handleWishlist = (e) => {
   e.stopPropagation();
 
   if (!isAuthenticated) {
-    navigate("/login", {
-      state: {
-        from: window.location.pathname
-      }
-    });
+  navigate("/signup", {
+    state: {
+      from: window.location.pathname
+    }
+  });
 
-    return;
-  }
+  return;
+}
 
   addWishList(product);
      toast.success("product added to Wishlist ", {
@@ -140,7 +140,7 @@ const handleWishlist = (e) => {
 
           {/* Add to Cart */}
 
-          {cart.includes(product) ? (
+          {cart.some((item)=>item.id === product.id) ? (
             <button
               onClick={(e) => {
                 e.preventDefault();

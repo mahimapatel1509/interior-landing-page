@@ -9,7 +9,7 @@ export default function FeaturedArticle() {
       className="
         relative
         flex
-        min-h-[650px]
+        min-h-162.5
         w-full
         items-center
         justify-center
@@ -17,9 +17,9 @@ export default function FeaturedArticle() {
         bg-center
         px-4
         py-20
-        sm:min-h-[700px]
+        sm:min-h-175
         sm:px-6
-        md:min-h-[750px]
+        md:min-h-187.5
         lg:min-h-screen
       "
       style={{

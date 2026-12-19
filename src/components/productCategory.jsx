@@ -2,7 +2,7 @@ import categoryData from "../data/category";
 
 export default function ProductCategory({ setCategory }) {
   return (
-    <section className="mx-auto w-[92%] max-w-7xl py-10">
+    <section className="mx-auto w-[92%] max-w-7xl py-10" >
       <h1 className="mb-8 text-center text-3xl font-medium sm:text-4xl">
         Shop by Category
       </h1>
