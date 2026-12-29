@@ -3,7 +3,7 @@ import  { useContext } from "react";
 import { ThemeContext } from "../context/themeContext";
 
 export default function VideoSec() {
-   const { theme, setTheme, themeClasses } = useContext(ThemeContext);
+   const { themeClasses } = useContext(ThemeContext);
   return (
     <section className={ `${themeClasses} w-full px-4 sm:px-6 lg:px-8 py-12`}>
       

@@ -3,12 +3,12 @@ import { LuSofa, LuMove3D } from "react-icons/lu";
 import { HiOutlineLightBulb } from "react-icons/hi";
 import { FiPhoneCall } from "react-icons/fi";
 import { IoColorPaletteOutline } from "react-icons/io5";
-import IconSlider from "./iconSlider";
+import IconSlider from "./IconSlider";
 import { ThemeContext } from "../context/themeContext";
 
 
 export default function WorkInfo() {
-   const { theme, setTheme, themeClasses } = useContext(ThemeContext);
+   const { themeClasses } = useContext(ThemeContext);
   const [showSlider,setShowSlider] = useState(false)
   return (
     <>

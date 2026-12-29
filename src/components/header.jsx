@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import Main from "./main";
+import Main from "./Main";
 import { ThemeContext } from "../context/themeContext";
 
 

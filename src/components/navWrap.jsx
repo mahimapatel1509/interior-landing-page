@@ -1,7 +1,7 @@
 
 import React, { useState } from "react";
-import Menubar from "./menubar";
-import Navbar from "./navbar";
+import Menubar from "./MenuBar";
+import Navbar from "./Navbar";
 
 export default function NavWrap() {
   const [menuOpen, setMenuOpen] = useState(false);

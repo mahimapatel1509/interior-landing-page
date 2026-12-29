@@ -4,10 +4,12 @@ import { MdLightMode, MdDarkMode } from "react-icons/md";
 import { NavLink, useNavigate } from "react-router-dom";
 import { ThemeContext } from "../context/themeContext";
 import {FaHeart,FaShoppingCart,FaUser} from "react-icons/fa";
+import { AuthContext } from "../context/Authentication";
 
 export default function Navbar({ toggleMenu }) {
   const { theme, setTheme } = useContext(ThemeContext);
   const navigate = useNavigate();
+  const {isAuthenticated,logout} = useContext(AuthContext)
 
   const [scrolled, setScrolled] = useState(false);
 
@@ -92,9 +94,21 @@ export default function Navbar({ toggleMenu }) {
           </NavLink>
 
           {/* signup */}
-          <button onClick={() => navigate("/signup")}>
-            <FaUser size={20} />
-          </button>
+         {isAuthenticated ? (
+  <button
+    onClick={() => navigate("/")}
+    title="Account"
+  >
+    <FaUser size={20} />
+  </button>
+) : (
+  <button
+    onClick={() => navigate("/login")}
+    title="Login"
+  >
+    <FaUser size={20} />
+  </button>
+)}
 
           {/* wishlist */}
 
@@ -107,11 +121,19 @@ export default function Navbar({ toggleMenu }) {
             <FaShoppingCart size={20} />
           </button>
 
+{/* logout btn */}
+
+{isAuthenticated && (<button  onClick={() => {
+      logout();
+      navigate("/login");
+    }}
+    className="px-4 py-2 text-white rounded-lg">Logout</button>)}
+
           {/* Theme Toggle Button */}
           <button
             onClick={() => {
               setTheme((prevTheme) =>
-                prevTheme === "light" ? "dark" : "light",
+                prevTheme === "light" ? "dark" : "light"
               );
             }}
             className={`
@@ -133,6 +155,9 @@ export default function Navbar({ toggleMenu }) {
         <button onClick={toggleMenu} className="md:hidden text-2xl">
           <CiMenuBurger />
         </button>
+
+
+
       </div>
     </nav>
   );

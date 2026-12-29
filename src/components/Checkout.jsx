@@ -86,7 +86,7 @@ export default function Checkout() {
       status: "Pending",
     };
 
-    console.log("Order:", order);
+  
 
     // Temporary storage
     localStorage.setItem(

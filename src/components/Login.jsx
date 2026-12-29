@@ -5,12 +5,12 @@ import { useForm } from "react-hook-form";
 import { ApiUrls } from "../webServices/webApi";
 import axiosClient from "../webServices/getWay";
 import { toast } from "react-toastify";
-import { LoginStatus } from "../context/Authentication";
+import { AuthContext } from "../context/Authentication";
 
 export default function Login() {
   const { theme } = useContext(ThemeContext);
 
-  const { login } = useContext(LoginStatus);
+  const { login } = useContext(AuthContext);
 
   const location = useLocation();
   const navigate = useNavigate();

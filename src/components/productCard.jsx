@@ -3,14 +3,14 @@ import { Link, useNavigate } from "react-router-dom";
 import { WishlistContext } from "../context/WishlistContext";
 import { FaHeart } from "react-icons/fa";
 import { CartContext } from "../context/CartContext";
-import { LoginStatus } from "../context/Authentication";
-import Login from "./Login";
+import { AuthContext } from "../context/Authentication";
+
 import { Bounce, toast } from "react-toastify";
 
 export default function ProductCard({ product }) {
   const { wishList, addWishList } = useContext(WishlistContext);
   const { cart, addToCart } = useContext(CartContext);
-  const { isAuthenticated } = useContext(LoginStatus);
+  const { isAuthenticated } = useContext(AuthContext);
   const navigate = useNavigate();
 
 const handleWishlist = (e) => {

@@ -5,7 +5,7 @@ export const WishlistContext = createContext();
 export default function WishlistProvider({ children }) {
 
 
- // 1. Load wishlist from localStorage
+ //  Load wishlist from localStorage
    const [wishList, setWishList] = useState(()=>{
     try {
       const savedWishlist =  localStorage.getItem("wishlist")
@@ -16,13 +16,13 @@ export default function WishlistProvider({ children }) {
     }
    });
 
-     // 2. Save wishlist whenever it changes
+     //  Save wishlist whenever it changes
 
      useEffect(()=>{
       localStorage.setItem("wishlist",JSON.stringify(wishList))
      },[wishList])
 
-       // 3. Add or remove wishlist product
+       //  Add or remove wishlist product
 
        
 

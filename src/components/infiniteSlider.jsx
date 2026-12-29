@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import PortfolioBtn from "./portfolioBtn";
+import PortfolioBtn from "./PortfolioBtn";
 import { ThemeContext } from "../context/themeContext";
 
 export default function InfiniteSlider() {

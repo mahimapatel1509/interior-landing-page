@@ -2,7 +2,7 @@ import React, { useContext } from "react";
 import { ThemeContext } from "../context/themeContext";
 
 export default function ClientsFeedback() {
-   const { theme, setTheme, themeClasses } = useContext(ThemeContext);
+   const { theme } = useContext(ThemeContext);
   const feedbackData = [
   {
     id: 1,

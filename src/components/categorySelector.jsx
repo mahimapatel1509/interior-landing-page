@@ -28,9 +28,9 @@ export default function CategorySelector({ onChange }) {
       <div
         className={`
           flex gap-3 flex-wrap
-          p-2 rounded-full
+          px-5 py-3 rounded-full
           backdrop-blur-md
-          transition-colors duration-300
+          transition-colors duration-300 mx-3
 
           ${
             theme === "dark"

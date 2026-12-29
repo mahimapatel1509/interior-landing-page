@@ -1,15 +1,15 @@
 import React from "react";
-import VideoSec from "../components/videoSec";
-import ClientRequirement from "../components/clientRequirement";
-import ClientsFeedback from "../components/clientsFeedback";
+import VideoSec from "../components/VideoSec";
+import ClientRequirement from "../components/ClientRequirement";
+import ClientsFeedback from "../components/ClientsFeedback";
 import ConsultationHero from "../components/ConsultationHero";
-import FeaturedLogos from "../components/featureLogos";
-import Features from "../components/features";
-import InfiniteSlider from "../components/infiniteSlider";
-import OneTestimonial from "../components/oneTestimonial";
-import Testimonial from "../components/testimonial";
-import WorkInfo from "../components/workInfo";
-import Header from "../components/header"
+import FeaturedLogos from "../components/FeatureLogos";
+import Features from "../components/Features";
+import InfiniteSlider from "../components/InfiniteSlider";
+import OneTestimonial from "../components/OneTestimonial";
+import Testimonial from "../components/Testimonial";
+import WorkInfo from "../components/WorkInfo";
+import Header from "../components/Header"
 
 export default function HomePage() {
   return (

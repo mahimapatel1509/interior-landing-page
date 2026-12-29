@@ -1,7 +1,6 @@
 const blogCategoryData = [
-  // =========================
+
   // REAL STORIES
-  // =========================
 
   {
     id: 1,
@@ -47,11 +46,8 @@ const blogCategoryData = [
     readTime: "5 min read",
   },
 
-
-  // =========================
   // DECOR TRENDS
-  // =========================
-
+ 
   {
     id: 5,
     category: "Decor Trends",
@@ -97,9 +93,7 @@ const blogCategoryData = [
   },
 
 
-  // =========================
   // SEASONAL
-  // =========================
 
   {
     id: 9,
@@ -145,10 +139,7 @@ const blogCategoryData = [
     readTime: "4 min read",
   },
 
-
-  // =========================
   // BUSINESS OFFICE
-  // =========================
 
   {
     id: 13,
@@ -194,11 +185,7 @@ const blogCategoryData = [
     readTime: "5 min read",
   },
 
-
-  // =========================
   // STYLE AND GUIDES
-  // =========================
-
   {
     id: 17,
     category: "Style and Guides",

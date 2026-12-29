@@ -1,9 +1,9 @@
-
-import React, { createContext, useEffect, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import { ApiUrls } from "../webServices/webApi";
 import axiosClient from "../webServices/getWay";
+import { toast } from "react-toastify";
 
-export const LoginStatus = createContext();
+export const AuthContext = createContext();
 
 function Authentication({ children }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -21,19 +21,19 @@ function Authentication({ children }) {
       }
 
       try {
-        const response = await axiosClient.get(
-          ApiUrls.GET_CURRENT_USER,
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
+        const response = await axiosClient.get(ApiUrls.GET_CURRENT_USER);
 
         setUser(response.data);
         setIsAuthenticated(true);
       } catch (error) {
-        localStorage.removeItem("accessToken");
+        console.error("authentication error", error);
+        const status = error.response?.status;
+
+        if (status === 401 || status === 403) {
+          localStorage.removeItem("refreshToken");
+          localStorage.removeItem("accessToken");
+        }
+
         setUser(null);
         setIsAuthenticated(false);
       } finally {
@@ -45,23 +45,32 @@ function Authentication({ children }) {
   }, []);
 
   // Login function
-  const login = (token, userData,refreshToken) => {
-    localStorage.setItem("accessToken", token);
+  const login = (accessToken, userData, refreshToken) => {
+    if (!accessToken) return;
+    localStorage.setItem("accessToken", accessToken);
+
+    if (refreshToken) {
       localStorage.setItem("refreshToken", refreshToken);
+    } else {
+      localStorage.removeItem("refreshToken");
+    }
     setUser(userData);
     setIsAuthenticated(true);
+    setLoading(false);
   };
 
   // Logout function
   const logout = () => {
     localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken")
+    localStorage.removeItem("refreshToken");
     setUser(null);
     setIsAuthenticated(false);
+    setLoading(false);
+    toast.warn("User Have Logged Out")
   };
 
   return (
-    <LoginStatus.Provider
+    <AuthContext.Provider
       value={{
         isAuthenticated,
         user,
@@ -71,7 +80,7 @@ function Authentication({ children }) {
       }}
     >
       {children}
-    </LoginStatus.Provider>
+    </AuthContext.Provider>
   );
 }
 

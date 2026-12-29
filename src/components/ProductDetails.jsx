@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import productsData from "../data/shopProductsData";
 import { ThemeContext } from "../context/themeContext";
 import { CartContext } from "../context/CartContext";
-import ProductCard from "./productCard";
+import ProductCard from "./ProductCard";
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -16,7 +16,7 @@ export default function ProductDetails() {
   const product = productsData.find(
     (item) => item.id === Number(id)
   );
-  console.log(product)
+
 
   if (!product) {
     return (

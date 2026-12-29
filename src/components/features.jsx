@@ -3,7 +3,7 @@ import { FiCalendar, FiDollarSign, FiHeart } from "react-icons/fi";
 import { ThemeContext } from "../context/themeContext";
 
 export default function Features() {
-   const { theme, setTheme, themeClasses } = useContext(ThemeContext);
+   const { themeClasses } = useContext(ThemeContext);
   const features = [
     {
       id: 1,

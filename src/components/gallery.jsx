@@ -1,6 +1,6 @@
 import React, { useContext, useState } from 'react'
 import designData from "../data/designData";
-import CategorySelector from './categorySelector';
+import CategorySelector from './CategorySelector';
 import { ThemeContext } from '../context/themeContext';
 
 export default function Gallery() {
@@ -18,7 +18,7 @@ export default function Gallery() {
         {filterDesign.map((item) => (
           <div
             key={item.id}
-            className="group rounded-xl overflow-hidden shadow-lg"
+            className="group rounded-xl overflow-hidden  shadow-lg"
           >
             <img
               src={item.image}

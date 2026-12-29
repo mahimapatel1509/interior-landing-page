@@ -5,12 +5,12 @@ import { WishlistContext } from "../context/WishlistContext";
 import { ThemeContext } from "../context/themeContext";
 import { CartContext } from "../context/CartContext";
 import { Bounce, toast } from "react-toastify";
-import { LoginStatus } from "../context/Authentication";
+import { AuthContext } from "../context/Authentication";
 
 export default function WishlistProducts() {
   const { wishList, addWishList } = useContext(WishlistContext);
   const { themeClasses } = useContext(ThemeContext);
-  const {isAuthenticated} = useContext(LoginStatus);
+  const {isAuthenticated} = useContext(AuthContext);
   const navigate = useNavigate()
 
   const {addToCart,cart} = useContext(CartContext)

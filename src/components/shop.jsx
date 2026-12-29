@@ -1,8 +1,8 @@
 import React, { useContext, useRef, useState } from "react";
 import productsData from "../data/shopProductsData";
-import ProductCategory from "./productCategory";
+import ProductCategory from "./ProductCategory";
 import { ThemeContext } from "../context/themeContext";
-import ProductCard from "./productCard";
+import ProductCard from "./ProductCard";
 
 
 export default function Shop() {

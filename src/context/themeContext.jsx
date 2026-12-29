@@ -8,7 +8,7 @@ function ThemeProvider({ children }) {
   const themeClasses = theme === "dark"
     ? "bg-black text-white"
     : "bg-white text-black";
-console.log(theme)
+
   return (
     <ThemeContext.Provider
       value={{
